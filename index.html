@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>K-Pop Dämonenjäger ✦ Mathe</title>
+<style>
+:root {
+  --bg: #0a0015;
+  --bg2: #1a0535;
+  --bg3: #2a0850;
+  --pink: #ff2d9b;
+  --pink2: #ff69b4;
+  --cyan: #00f0ff;
+  --gold: #ffd700;
+  --purple: #c77dff;
+  --green: #39ff14;
+  --red: #ff4444;
+  --white: #ffffff;
+  --muted: #c4a8e0;
+  --card: #1e0a3a;
+  --border: #3d1a6e;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:'Segoe UI',system-ui,sans-serif;color:var(--white)}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;overflow-y:auto;background:var(--bg)}
+.screen.active{display:flex}
+.app-wrap{width:100%;max-width:480px;margin:0 auto;padding:16px;min-height:100%}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--purple);border-radius:2px}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border:none;border-radius:16px;font-size:1rem;font-weight:700;cursor:pointer;transition:all .2s;letter-spacing:.5px;touch-action:manipulation}
+.btn:active{transform:scale(.95)}
+.btn-primary{background:linear-gradient(135deg,var(--pink),#c0007a);color:#fff;box-shadow:0 0 20px rgba(255,45,155,.4)}
+.btn-primary:hover{box-shadow:0 0 30px rgba(255,45,155,.7)}
+.btn-cyan{background:linear-gradient(135deg,var(--cyan),#0090b8);color:#000;box-shadow:0 0 20px rgba(0,240,255,.3)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#c8960a);color:#000;box-shadow:0 0 20px rgba(255,215,0,.3)}
+.btn-ghost{background:transparent;color:var(--muted);border:1.5px solid var(--border)}
+.btn-ghost:hover{border-color:var(--purple);color:var(--purple)}
+.btn-danger{background:linear-gradient(135deg,var(--red),#9a0000);color:#fff}
+.btn-full{width:100%}
+.btn-sm{padding:8px 16px;font-size:.875rem;border-radius:12px}
+
+/* ── CARDS ── */
+.card{background:var(--card);border:1.5px solid var(--border);border-radius:20px;padding:16px}
+.card-glow{box-shadow:0 0 20px rgba(199,125,255,.15)}
+
+/* ── TYPOGRAPHY ── */
+.title-hero{font-size:clamp(2rem,8vw,3rem);font-weight:900;text-align:center;line-height:1.1}
+.title-hero .kpop{background:linear-gradient(90deg,var(--pink),var(--cyan),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.subtitle{color:var(--muted);text-align:center;font-size:.95rem;margin-top:8px}
+.label{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.section-title{font-size:1.2rem;font-weight:700;margin-bottom:12px;color:var(--purple)}
+
+/* ── XP BAR ── */
+.xp-wrap{background:var(--bg3);border-radius:99px;height:10px;overflow:hidden;position:relative}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--pink),var(--cyan));border-radius:99px;transition:width .6s ease}
+.xp-label{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-top:4px}
+
+/* ── HP BARS ── */
+.hp-wrap{height:14px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}
+.hp-fill{height:100%;border-radius:99px;transition:width .4s ease}
+.hp-char{background:linear-gradient(90deg,var(--green),#00aa00)}
+.hp-demon{background:linear-gradient(90deg,var(--red),#aa0000)}
+.hp-label{display:flex;justify-content:space-between;align-items:center;font-size:.75rem;color:var(--muted);margin-bottom:4px}
+
+/* ── TIMER BAR ── */
+.timer-wrap{height:8px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin-bottom:8px}
+.timer-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--pink));border-radius:99px;transition:width 1s linear}
+.timer-fill.urgent{background:linear-gradient(90deg,var(--red),#ff8800)}
+
+/* ── STARS ── */
+.stars{display:flex;gap:6px;justify-content:center}
+.star{font-size:2rem;filter:grayscale(1);transition:all .4s}
+.star.earned{filter:none;animation:star-pop .4s ease}
+
+/* ── CHARACTER DISPLAY ── */
+.char-display{display:flex;flex-direction:column;align-items:center;gap:4px}
+.char-avatar{width:90px;height:90px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative;border:3px solid transparent}
+.char-avatar.luna{background:radial-gradient(circle,#3d0050,#1a0030);border-color:var(--pink);box-shadow:0 0 20px rgba(255,45,155,.5)}
+.char-avatar.sora{background:radial-gradient(circle,#003050,#001530);border-color:var(--cyan);box-shadow:0 0 20px rgba(0,240,255,.5)}
+.char-avatar.mira{background:radial-gradient(circle,#1a0050,#0a0025);border-color:var(--purple);box-shadow:0 0 20px rgba(199,125,255,.5)}
+.char-avatar.kaia{background:radial-gradient(circle,#503000,#251500);border-color:var(--gold);box-shadow:0 0 20px rgba(255,215,0,.5)}
+.char-avatar.locked{opacity:.4;filter:grayscale(1)}
+.char-name{font-weight:700;font-size:.9rem}
+.char-title{font-size:.75rem;color:var(--muted)}
+
+/* ── TOPIC GRID ── */
+.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.topic-card{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:14px 12px;cursor:pointer;transition:all .2s;text-align:center}
+.topic-card:hover,.topic-card:active{border-color:var(--pink);background:#2a0a4a;transform:scale(1.02)}
+.topic-card .topic-icon{font-size:2rem;margin-bottom:6px}
+.topic-card .topic-name{font-size:.85rem;font-weight:700}
+.topic-card .topic-mastery{display:flex;justify-content:center;gap:2px;margin-top:4px}
+.topic-card .topic-mastery span{font-size:.7rem}
+
+/* ── NUMPAD ── */
+.numpad-display{background:var(--bg3);border:2px solid var(--border);border-radius:16px;padding:16px;font-size:2.5rem;font-weight:700;text-align:center;min-height:72px;color:var(--white);letter-spacing:4px;font-family:monospace;transition:border-color .2s}
+.numpad-display.correct{border-color:var(--green);box-shadow:0 0 15px rgba(57,255,20,.4)}
+.numpad-display.wrong{border-color:var(--red);box-shadow:0 0 15px rgba(255,68,68,.4);animation:shake .3s ease}
+.numpad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.num-btn{background:var(--bg3);border:1.5px solid var(--border);border-radius:14px;padding:18px 8px;font-size:1.4rem;font-weight:700;cursor:pointer;transition:all .15s;color:var(--white);touch-action:manipulation}
+.num-btn:active{transform:scale(.92);background:var(--bg2)}
+.num-btn.confirm{background:linear-gradient(135deg,var(--green),#009900);color:#000;border-color:var(--green)}
+.num-btn.backspace{background:var(--bg2);color:var(--muted)}
+
+/* ── PROGRESS DOTS ── */
+.progress-dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--border);transition:all .3s}
+.dot.correct{background:var(--green)}
+.dot.wrong{background:var(--red)}
+.dot.current{background:var(--cyan);box-shadow:0 0 6px var(--cyan)}
+
+/* ── HINT BOX ── */
+.hint-box{background:rgba(0,240,255,.1);border:1.5px solid rgba(0,240,255,.3);border-radius:12px;padding:12px;font-size:.85rem;color:var(--cyan);display:none}
+.hint-box.show{display:block}
+
+/* ── ACHIEVEMENT BADGES ── */
+.achievement-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.ach-badge{background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:10px;display:flex;align-items:center;gap:8px;opacity:.4;transition:all .3s}
+.ach-badge.earned{opacity:1;border-color:var(--gold)}
+.ach-badge .ach-icon{font-size:1.5rem}
+.ach-badge .ach-text{flex:1}
+.ach-badge .ach-name{font-size:.8rem;font-weight:700}
+.ach-badge .ach-desc{font-size:.7rem;color:var(--muted)}
+
+/* ── MASTERY BAR ── */
+.mastery-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.mastery-icon{font-size:1.4rem;width:32px;text-align:center}
+.mastery-info{flex:1}
+.mastery-name{font-size:.85rem;font-weight:700;margin-bottom:4px}
+.mastery-bar-wrap{height:8px;background:var(--bg3);border-radius:99px;overflow:hidden}
+.mastery-bar-fill{height:100%;background:linear-gradient(90deg,var(--pink),var(--cyan));border-radius:99px;transition:width .6s ease}
+.mastery-pct{font-size:.75rem;color:var(--muted);width:32px;text-align:right}
+
+/* ── QUESTION DISPLAY ── */
+.question-box{background:var(--bg2);border:2px solid var(--purple);border-radius:20px;padding:20px;text-align:center;margin:12px 0}
+.question-text{font-size:clamp(1.4rem,5vw,2.2rem);font-weight:700;color:var(--white);line-height:1.3}
+.question-sub{font-size:.85rem;color:var(--muted);margin-top:6px}
+
+/* ── BATTLE LAYOUT ── */
+.battle-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.battle-fighters{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}
+.fighter-char{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.fighter-vs{font-size:1.5rem;font-weight:900;color:var(--pink)}
+.fighter-demon{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.demon-avatar{font-size:3.5rem;animation:float 3s ease-in-out infinite}
+.demon-name{font-size:.8rem;font-weight:700;color:var(--red)}
+.streak-badge{background:var(--gold);color:#000;border-radius:99px;padding:4px 10px;font-size:.8rem;font-weight:700}
+
+/* ── MULTIPLE CHOICE ── */
+.mc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.mc-btn{background:var(--bg3);border:2px solid var(--border);border-radius:14px;padding:14px 8px;font-size:1.1rem;font-weight:700;cursor:pointer;transition:all .2s;color:var(--white);text-align:center}
+.mc-btn:active{transform:scale(.95)}
+.mc-btn.correct{border-color:var(--green);background:rgba(57,255,20,.15);color:var(--green)}
+.mc-btn.wrong{border-color:var(--red);background:rgba(255,68,68,.15);color:var(--red)}
+
+/* ── FEEDBACK OVERLAY ── */
+.feedback{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:100}
+.feedback-msg{font-size:2.5rem;font-weight:900;text-shadow:0 0 20px currentColor;animation:feedback-pop .6s ease forwards;pointer-events:none}
+@keyframes feedback-pop{0%{transform:scale(.5);opacity:0}50%{transform:scale(1.2)}100%{transform:scale(1);opacity:0;transform:translateY(-60px) scale(1)}}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--card);border:1.5px solid var(--purple);border-radius:99px;padding:10px 20px;font-size:.9rem;font-weight:700;z-index:200;animation:toast-in .3s ease;white-space:nowrap;max-width:90vw}
+@keyframes toast-in{from{opacity:0;transform:translateX(-50%) translateY(20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+
+/* ── LEVEL UP OVERLAY ── */
+.levelup-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:300;animation:fade-in .3s ease}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+.levelup-content{text-align:center;padding:32px}
+.levelup-title{font-size:3rem;font-weight:900;background:linear-gradient(90deg,var(--gold),var(--pink),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:pulse-glow 1s ease infinite alternate}
+.levelup-char{font-size:6rem;margin:16px 0;animation:bounce 1s ease infinite}
+
+/* ── WELCOME SCREEN ── */
+.welcome-bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.sparkle-bg .sp{position:absolute;width:4px;height:4px;background:var(--gold);border-radius:50%;animation:sp-float linear infinite}
+@keyframes sp-float{0%{transform:translateY(110vh) scale(0);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(-10vh) scale(1);opacity:0}}
+.welcome-content{position:relative;z-index:1;width:100%;max-width:400px;margin:auto;padding:24px;display:flex;flex-direction:column;align-items:center;gap:20px;min-height:100vh;justify-content:center}
+.logo-wrap{text-align:center}
+.logo-icon{font-size:5rem;animation:bounce 2s ease infinite}
+.name-input{width:100%;background:var(--bg3);border:2px solid var(--border);border-radius:16px;padding:16px;font-size:1.2rem;color:var(--white);text-align:center;outline:none;transition:border-color .2s}
+.name-input:focus{border-color:var(--pink);box-shadow:0 0 15px rgba(255,45,155,.3)}
+.name-input::placeholder{color:var(--muted)}
+
+/* ── HUB SCREEN ── */
+.hub-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.hub-avatar-wrap{position:relative}
+.hub-level{position:absolute;bottom:-4px;right:-4px;background:var(--gold);color:#000;border-radius:99px;font-size:.7rem;font-weight:900;padding:2px 6px}
+.hub-info{flex:1}
+.hub-name{font-size:1.2rem;font-weight:700}
+.hub-xp-text{font-size:.75rem;color:var(--muted)}
+.mode-buttons{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+.mode-btn{background:var(--card);border:1.5px solid var(--border);border-radius:18px;padding:16px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:12px}
+.mode-btn:hover,.mode-btn:active{border-color:var(--pink);background:#2a0a4a}
+.mode-icon{font-size:2rem}
+.mode-text{flex:1}
+.mode-title{font-size:1rem;font-weight:700}
+.mode-desc{font-size:.75rem;color:var(--muted)}
+.mode-badge{background:var(--pink);color:#fff;border-radius:99px;font-size:.7rem;padding:2px 8px;font-weight:700}
+.mode-badge.cyan{background:var(--cyan);color:#000}
+.mode-badge.gold{background:var(--gold);color:#000}
+.bottom-row{display:flex;gap:8px;margin-top:8px}
+
+/* ── RESULTS ── */
+.results-char{font-size:5rem;text-align:center;margin:16px 0;animation:bounce 1s ease infinite}
+.results-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.stat-box{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:12px;text-align:center}
+.stat-val{font-size:1.8rem;font-weight:900;color:var(--cyan)}
+.stat-lbl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+
+/* ── DIFF SCREEN ── */
+.diff-grid{display:flex;flex-direction:column;gap:10px}
+.diff-btn{background:var(--card);border:2px solid var(--border);border-radius:16px;padding:16px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:12px}
+.diff-btn:hover,.diff-btn:active{transform:scale(1.01)}
+.diff-btn.leicht:hover{border-color:var(--green)}
+.diff-btn.mittel:hover{border-color:var(--gold)}
+.diff-btn.schwer:hover{border-color:var(--red)}
+.diff-icon{font-size:2.5rem}
+.diff-info{flex:1}
+.diff-name{font-size:1.1rem;font-weight:700}
+.diff-desc{font-size:.8rem;color:var(--muted)}
+
+/* ── ANIMATIONS ── */
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pulse-glow{from{filter:brightness(1)}to{filter:brightness(1.4) drop-shadow(0 0 10px var(--gold))}}
+@keyframes star-pop{0%{transform:scale(0) rotate(-30deg)}60%{transform:scale(1.3) rotate(10deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes slide-in{from{transform:translateX(40px);opacity:0}to{transform:translateX(0);opacity:1}}
+.slide-in{animation:slide-in .3s ease}
+
+/* ── WEEKLY ── */
+.weekly-header{text-align:center;padding:12px;background:linear-gradient(135deg,rgba(255,215,0,.1),rgba(255,45,155,.1));border:1.5px solid var(--gold);border-radius:16px;margin-bottom:12px}
+.weekly-title{font-size:1.3rem;font-weight:900;color:var(--gold)}
+.weekly-week{font-size:.8rem;color:var(--muted)}
+.reward-tiers{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.tier{padding:4px 10px;border-radius:99px;font-size:.75rem;font-weight:700}
+.tier.bronze{background:rgba(140,90,40,.3);color:#cd7f32;border:1px solid #cd7f32}
+.tier.silver{background:rgba(150,150,150,.2);color:#c0c0c0;border:1px solid #c0c0c0}
+.tier.gold{background:rgba(255,215,0,.2);color:var(--gold);border:1px solid var(--gold)}
+
+/* ── BACK BUTTON ── */
+.back-btn{background:transparent;border:none;color:var(--muted);font-size:1.4rem;cursor:pointer;padding:4px 8px;touch-action:manipulation}
+.back-btn:active{color:var(--pink)}
+.screen-header{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.screen-header h2{font-size:1.1rem;font-weight:700;flex:1}
+
+/* ── CHAR SELECT ── */
+.chars-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.char-card{background:var(--card);border:2px solid var(--border);border-radius:16px;padding:14px;text-align:center;cursor:pointer;transition:all .2s}
+.char-card.selected{border-color:var(--gold)}
+.char-card.locked-card{opacity:.6}
+.char-card:active{transform:scale(.97)}
+.char-card .char-avatar{margin:0 auto 8px}
+.lock-info{font-size:.75rem;color:var(--muted);margin-top:4px}
+
+/* ── PARTICLES ── */
+.particle{position:fixed;pointer-events:none;z-index:999;font-size:1.2rem;animation:particle-fly .8s ease forwards}
+@keyframes particle-fly{0%{transform:scale(1);opacity:1}100%{transform:translateY(-80px) scale(0);opacity:0}}
+
+/* ── SCROLLABLE SCREENS ── */
+#s-dash .app-wrap,#s-chars .app-wrap,#s-topic .app-wrap{padding-bottom:80px}
+</style>
+</head>
+<body>
+
+<!-- WELCOME SCREEN -->
+<div class="screen active" id="s-welcome">
+  <div class="welcome-bg sparkle-bg" id="sparkle-bg"></div>
+  <div class="welcome-content">
+    <div class="logo-wrap">
+      <div class="logo-icon">🌸</div>
+      <h1 class="title-hero"><span class="kpop">K-Pop</span><br>Dämonenjäger</h1>
+      <p class="subtitle">Besiege Dämonen mit Mathematik! ⚔️✨</p>
+    </div>
+    <div style="width:100%">
+      <p class="label" style="text-align:center;margin-bottom:8px">Dein Name, Jägerin:</p>
+      <input class="name-input" id="player-name-input" type="text" placeholder="z.B. Luna" maxlength="16" autocomplete="off">
+    </div>
+    <button class="btn btn-primary btn-full" style="font-size:1.1rem;padding:18px" data-action="start-game">
+      ✦ Los geht's! ✦
+    </button>
+    <p style="font-size:.75rem;color:var(--muted);text-align:center">Alle 8 Mathe-Themen · 3 Spielmodi · 4 Charaktere</p>
+  </div>
+</div>
+
+<!-- HUB SCREEN -->
+<div class="screen" id="s-hub">
+  <div class="app-wrap" id="hub-content"></div>
+</div>
+
+<!-- CHARACTER SELECT -->
+<div class="screen" id="s-chars">
+  <div class="app-wrap">
+    <div class="screen-header">
+      <button class="back-btn" data-action="back-hub">←</button>
+      <h2>✦ Charaktere</h2>
+    </div>
+    <div class="chars-grid" id="chars-grid"></div>
+  </div>
+</div>
+
+<!-- TOPIC SELECT -->
+<div class="screen" id="s-topic">
+  <div class="app-wrap">
+    <div class="screen-header">
+      <button class="back-btn" data-action="back-hub">←</button>
+      <h2 id="topic-screen-title">Thema wählen</h2>
+    </div>
+    <div class="topic-grid" id="topic-grid"></div>
+  </div>
+</div>
+
+<!-- DIFFICULTY SELECT -->
+<div class="screen" id="s-diff">
+  <div class="app-wrap">
+    <div class="screen-header">
+      <button class="back-btn" data-action="back-topic">←</button>
+      <h2>Schwierigkeitsgrad</h2>
+    </div>
+    <div class="diff-grid">
+      <div class="diff-btn leicht" data-action="set-diff" data-diff="leicht">
+        <span class="diff-icon">😊</span>
+        <div class="diff-info">
+          <div class="diff-name" style="color:var(--green)">Leicht</div>
+          <div class="diff-desc">Kleine Zahlen, einfache Aufgaben</div>
+        </div>
+      </div>
+      <div class="diff-btn mittel" data-action="set-diff" data-diff="mittel">
+        <span class="diff-icon">😤</span>
+        <div class="diff-info">
+          <div class="diff-name" style="color:var(--gold)">Mittel</div>
+          <div class="diff-desc">Mittlere Zahlen, etwas schwieriger</div>
+        </div>
+      </div>
+      <div class="diff-btn schwer" data-action="set-diff" data-diff="schwer">
+        <span class="diff-icon">😈</span>
+        <div class="diff-info">
+          <div class="diff-name" style="color:var(--red)">Schwer</div>
+          <div class="diff-desc">Grosse Zahlen, herausfordernd!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BATTLE SCREEN -->
+<div class="screen" id="s-battle">
+  <div class="app-wrap">
+    <div class="battle-header">
+      <button class="back-btn" data-action="quit-battle">✕</button>
+      <div style="flex:1;margin:0 8px">
+        <div class="timer-wrap"><div class="timer-fill" id="battle-timer-bar"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted)">
+          <span id="battle-prob-count">1/10</span>
+          <span id="battle-timer-text">20s</span>
+          <span id="battle-streak"></span>
+        </div>
+      </div>
+    </div>
+    <div class="battle-fighters">
+      <div class="fighter-char">
+        <div class="char-avatar" id="battle-char-avatar"></div>
+        <div style="font-size:.75rem;font-weight:700" id="battle-char-name"></div>
+        <div class="hp-label" style="width:100%;max-width:100px">
+          <span style="font-size:.65rem">❤️</span>
+          <span id="char-hp-text" style="font-size:.65rem"></span>
+        </div>
+        <div class="hp-wrap" style="width:100%;max-width:100px">
+          <div class="hp-fill hp-char" id="char-hp-bar" style="width:100%"></div>
+        </div>
+      </div>
+      <div class="fighter-vs">VS</div>
+      <div class="fighter-demon">
+        <div class="demon-avatar" id="demon-emoji">👹</div>
+        <div class="demon-name" id="demon-name-text">Schattengeist</div>
+        <div class="hp-label" style="width:100%;max-width:100px">
+          <span style="font-size:.65rem">💀</span>
+          <span id="demon-hp-text" style="font-size:.65rem"></span>
+        </div>
+        <div class="hp-wrap" style="width:100%;max-width:100px">
+          <div class="hp-fill hp-demon" id="demon-hp-bar" style="width:100%"></div>
+        </div>
+      </div>
+    </div>
+    <div class="question-box" id="battle-question-box">
+      <div class="question-text" id="battle-question"></div>
+    </div>
+    <div id="battle-input-area"></div>
+  </div>
+</div>
+
+<!-- DOJO SCREEN -->
+<div class="screen" id="s-dojo">
+  <div class="app-wrap">
+    <div class="screen-header">
+      <button class="back-btn" data-action="quit-dojo">✕</button>
+      <h2>🥋 Trainingsdojo</h2>
+      <span id="dojo-count" style="font-size:.8rem;color:var(--muted)"></span>
+    </div>
+    <div class="progress-dots" id="dojo-dots" style="margin-bottom:12px"></div>
+    <div class="question-box" id="dojo-question-box">
+      <div class="question-text" id="dojo-question"></div>
+    </div>
+    <div class="hint-box" id="dojo-hint"></div>
+    <div id="dojo-feedback" style="display:none;margin:8px 0;padding:12px;border-radius:14px;text-align:center;font-weight:700"></div>
+    <div id="dojo-input-area"></div>
+    <button class="btn btn-ghost btn-sm" id="hint-btn" data-action="show-hint" style="margin-top:8px;width:100%">💡 Tipp anzeigen</button>
+  </div>
+</div>
+
+<!-- WEEKLY SCREEN -->
+<div class="screen" id="s-weekly">
+  <div class="app-wrap">
+    <div class="screen-header">
+      <button class="back-btn" data-action="quit-weekly">✕</button>
+      <h2>⭐ Wochenaufgabe</h2>
+    </div>
+    <div class="weekly-header">
+      <div class="weekly-title">Wochenaufgabe</div>
+      <div class="weekly-week" id="weekly-week-text"></div>
+      <div class="reward-tiers">
+        <span class="tier bronze">🥉 4/7</span>
+        <span class="tier silver">🥈 6/7</span>
+        <span class="tier gold">🥇 7/7</span>
+      </div>
+    </div>
+    <div class="timer-wrap" style="margin-bottom:4px"><div class="timer-fill" id="weekly-timer-bar"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-bottom:8px">
+      <span id="weekly-prob-count"></span><span id="weekly-timer-text"></span>
+    </div>
+    <div class="progress-dots" id="weekly-dots" style="margin-bottom:12px"></div>
+    <div class="question-box" id="weekly-question-box">
+      <div class="question-text" id="weekly-question"></div>
+    </div>
+    <div id="weekly-input-area"></div>
+  </div>
+</div>
+
+<!-- RESULTS SCREEN -->
+<div class="screen" id="s-results">
+  <div class="app-wrap" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;text-align:center">
+    <h2 id="results-title" style="font-size:1.8rem;font-weight:900;margin-bottom:8px"></h2>
+    <div class="results-char" id="results-char"></div>
+    <div class="stars" id="results-stars" style="margin:12px 0">
+      <span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span>
+    </div>
+    <div id="results-msg" style="color:var(--muted);font-size:.95rem;margin-bottom:12px"></div>
+    <div class="results-stats" id="results-stats" style="width:100%"></div>
+    <button class="btn btn-primary btn-full" style="margin-top:16px" data-action="back-hub">
+      🏠 Zurück zur Basis
+    </button>
+    <button class="btn btn-ghost btn-full btn-sm" style="margin-top:8px" data-action="play-again">
+      🔄 Nochmal spielen
+    </button>
+  </div>
+</div>
+
+<!-- DASHBOARD SCREEN -->
+<div class="screen" id="s-dash">
+  <div class="app-wrap">
+    <div class="screen-header">
+      <button class="back-btn" data-action="back-hub">←</button>
+      <h2>📊 Fortschritt</h2>
+    </div>
+    <div id="dash-content"></div>
+  </div>
+</div>
+
+<!-- FEEDBACK DIV -->
+<div class="feedback" id="feedback-div" style="display:none"></div>
+
+<script>
+// JS loading
+'use strict';
+
+// ═══════════════════════════════════════════════════
+// CONFIG
+// ═══════════════════════════════════════════════════
+const CONFIG = {
+  XP_THRESHOLDS: [0,100,250,500,800,1200,1700,2300,3000,4000,5200,6600,8200,10000,12000,14500,17500,21000,25000,30000],
+  TOPICS: ['addition','subtraction','multiplication','division','fractions','zeit','geld','mixed'],
+  TOPIC_NAMES: {addition:'Addition',subtraction:'Subtraktion',multiplication:'Multiplikation',division:'Division',fractions:'Brüche',zeit:'Zeit',geld:'Geld (CHF)',mixed:'Gemischt'},
+  TOPIC_ICONS: {addition:'➕',subtraction:'➖',multiplication:'✖️',division:'➗',fractions:'½',zeit:'⏰',geld:'💰',mixed:'🌀'},
+  DEMONS: [{name:'Schattengeist',emoji:'👹'},{name:'Zahlenmonster',emoji:'🦇'},{name:'Zeitdämon',emoji:'💀'},{name:'Münzdieb',emoji:'🔮'},{name:'Bruchgeist',emoji:'👾'},{name:'Donnerbestie',emoji:'🦂'},{name:'Frostdämon',emoji:'🌑'},{name:'Nachtschatten',emoji:'😈'}],
+  CHARS: {
+    luna:{name:'Luna',title:'Sternenklinge',emoji:'🌸',color:'luna',unlockLevel:0,battleCry:'Für die Sterne!',winLine:'Kein Dämon kann mir widerstehen!',loseLine:'Ich übe weiter...'},
+    sora:{name:'Sora',title:'Blitzvers',emoji:'⚡',color:'sora',unlockLevel:5,battleCry:'Der Himmel gehört mir!',winLine:'Zu langsam für meine Blitze!',loseLine:'Nächstes Mal erwische ich ihn...'},
+    mira:{name:'Mira',title:'Mondklingerin',emoji:'🌙',color:'mira',unlockLevel:12,battleCry:'Im Mondlicht kämpfe ich!',winLine:'Die Nacht gehört den Jägerinnen!',loseLine:'Der Mond scheint immer wieder...'},
+    kaia:{name:'Kaia',title:'Kronenträgerin',emoji:'👑',color:'kaia',unlockLevel:25,battleCry:'Ich bin die Ultimative!',winLine:'Niemand ist stärker als ich!',loseLine:'Auch Königinnen lernen...'}
+  },
+  ACHIEVEMENTS:[
+    {id:'first_win',name:'Erster Sieg!',desc:'Ersten Kampf gewonnen',icon:'⚔️'},
+    {id:'streak3',name:'Kombo x3!',desc:'3 richtig hintereinander',icon:'🔥'},
+    {id:'streak5',name:'Flamme!',desc:'5 richtig hintereinander',icon:'💥'},
+    {id:'demon10',name:'Dämonenjäger',desc:'10 Dämonen besiegt',icon:'👹'},
+    {id:'perfect',name:'Perfekt!',desc:'10/10 in einem Kampf',icon:'✨'},
+    {id:'level5',name:'Aufsteigend',desc:'Level 5 erreicht',icon:'⬆️'},
+    {id:'weekly',name:'Wochenkämpfer',desc:'Wochenaufgabe abgeschlossen',icon:'📅'},
+    {id:'all_topics',name:'Allrounderin',desc:'Alle Themen geübt',icon:'🌟'},
+    {id:'stars100',name:'Sternsammler',desc:'100 Sterne gesammelt',icon:'⭐'},
+    {id:'luna_fan',name:'Luna Fan',desc:'10 Kämpfe mit Luna',icon:'🌸'}
+  ]
+};
+
+// ═══════════════════════════════════════════════════
+// STORE — localStorage persistence
+// ═══════════════════════════════════════════════════
+const STORE = (() => {
+  const KEY = 'kpopMathSave';
+  const defaults = () => ({
+    playerName:'Jägerin',level:1,xp:0,totalStars:0,totalCorrect:0,demonsDefeated:0,
+    activeChar:'luna',unlockedChars:['luna'],lunaFights:0,
+    progress:{
+      addition:{correct:0,total:0},subtraction:{correct:0,total:0},
+      multiplication:{correct:0,total:0},division:{correct:0,total:0},
+      fractions:{correct:0,total:0},zeit:{correct:0,total:0},
+      geld:{correct:0,total:0},mixed:{correct:0,total:0}
+    },
+    achievements:[],weeklyDone:'',soundOn:true
+  });
+  let _data = null;
+  return {
+    load(){
+      try{ const raw=localStorage.getItem(KEY); _data=raw?{...defaults(),...JSON.parse(raw)}:defaults(); }
+      catch(e){ _data=defaults(); }
+      // ensure progress keys exist
+      CONFIG.TOPICS.forEach(t=>{ if(!_data.progress[t]) _data.progress[t]={correct:0,total:0}; });
+      return _data;
+    },
+    save(){ try{ localStorage.setItem(KEY,JSON.stringify(_data)); }catch(e){} },
+    get(){ return _data||this.load(); },
+    update(fn){ fn(_data); this.save(); return _data; },
+    getLevel(xp){ const t=CONFIG.XP_THRESHOLDS; let l=1; for(let i=1;i<t.length;i++){ if(xp>=t[i]) l=i+1; else break; } return Math.min(l,CONFIG.XP_THRESHOLDS.length); },
+    getXPForNextLevel(xp){ const l=this.getLevel(xp); const t=CONFIG.XP_THRESHOLDS; return l<t.length?t[l]:t[t.length-1]; },
+    getWeekId(){ const n=new Date(); const s=new Date(n.getFullYear(),0,1); const w=Math.ceil(((n-s)/86400000+s.getDay()+1)/7); return `${n.getFullYear()}-W${String(w).padStart(2,'0')}`; },
+    mastery(topic){ const p=_data.progress[topic]; if(!p||p.total<3) return 0; return Math.round((p.correct/p.total)*5); }
+  };
+})();
+
+// ═══════════════════════════════════════════════════
+// MATH — problem generators
+// ═══════════════════════════════════════════════════
+const MATH = (() => {
+  const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+  const pick=arr=>arr[rnd(0,arr.length-1)];
+
+  function addition(diff){
+    let a,b;
+    if(diff==='leicht'){a=rnd(1,20);b=rnd(1,20);}
+    else if(diff==='mittel'){a=rnd(10,99);b=rnd(10,99);}
+    else{a=rnd(100,700);b=rnd(100,600);}
+    return{q:`${a} + ${b} = ?`,a:a+b,hint:`Rechne: ${a} + ${b}. Zerlege die Zahlen!`,type:'number',topic:'addition'};
+  }
+
+  function subtraction(diff){
+    let a,b;
+    if(diff==='leicht'){a=rnd(5,30);b=rnd(1,a);}
+    else if(diff==='mittel'){a=rnd(20,150);b=rnd(5,a);}
+    else{a=rnd(200,1000);b=rnd(50,a);}
+    return{q:`${a} - ${b} = ?`,a:a-b,hint:`Denke: Was muss ich zu ${b} addieren, um ${a} zu bekommen?`,type:'number',topic:'subtraction'};
+  }
+
+  function multiplication(diff){
+    let a,b;
+    if(diff==='leicht'){a=rnd(1,5);b=rnd(1,5);}
+    else if(diff==='mittel'){a=rnd(2,10);b=rnd(2,10);}
+    else{a=rnd(3,12);b=rnd(3,12);}
+    return{q:`${a} × ${b} = ?`,a:a*b,hint:`${a} × ${b} = ${a} mal ${b} addieren`,type:'number',topic:'multiplication'};
+  }
+
+  function division(diff){
+    let b,c;
+    if(diff==='leicht'){b=rnd(1,5);c=rnd(1,5);}
+    else if(diff==='mittel'){b=rnd(2,10);c=rnd(2,10);}
+    else{b=rnd(3,12);c=rnd(3,12);}
+    const a=b*c;
+    return{q:`${a} ÷ ${b} = ?`,a:c,hint:`Frage: ${b} mal was ergibt ${a}?`,type:'number',topic:'division'};
+  }
+
+  function fractions(diff){
+    const fracs=[{n:1,d:2},{n:1,d:4},{n:1,d:3}];
+    let frac,base;
+    if(diff==='leicht'){frac=pick([{n:1,d:2},{n:1,d:4}]);base=pick([4,8,12,16,20]);}
+    else if(diff==='mittel'){frac=pick(fracs);base=pick([6,9,12,15,18,20,24]);}
+    else{frac=pick(fracs);base=pick([12,15,18,21,24,27,30,36]);}
+    // ensure divisible
+    while(base%frac.d!==0) base+=frac.d;
+    const ans=(base/frac.d)*frac.n;
+    const fracStr=frac.n===1?`1/${frac.d}`:`${frac.n}/${frac.d}`;
+    return{q:`Was ist ${fracStr} von ${base}?`,a:ans,hint:`Teile ${base} durch ${frac.d}, dann mal ${frac.n}`,type:'number',topic:'fractions'};
+  }
+
+  function zeit(diff){
+    const h=rnd(6,20),m=pick([0,5,10,15,20,25,30,35,40,45,50,55]);
+    let addMin;
+    if(diff==='leicht') addMin=pick([5,10,15,20,30]);
+    else if(diff==='mittel') addMin=pick([15,20,25,30,45]);
+    else addMin=pick([25,35,45,55,65,75]);
+    const totalMin=h*60+m+addMin;
+    const nh=Math.floor(totalMin/60)%24,nm=totalMin%60;
+    const fmtIn=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+    const fmtOut=`${String(nh).padStart(2,'0')}:${String(nm).padStart(2,'0')}`;
+    return{q:`Es ist ${fmtIn} Uhr.\nIn ${addMin} Minuten ist es...?`,a:fmtOut,hint:`${fmtIn} + ${addMin} Min = ?  Erst Stunden, dann Minuten rechnen.`,type:'time',topic:'zeit',expected:fmtOut};
+  }
+
+  function geld(diff){
+    let price,paid;
+    if(diff==='leicht'){price=rnd(10,90);paid=Math.ceil(price/10)*10+rnd(0,1)*10; if(paid<price) paid+=10;}
+    else if(diff==='mittel'){price=rnd(50,195);paid=Math.ceil(price/50)*50+pick([0,50]); if(paid<price) paid+=50;}
+    else{price=rnd(100,450);paid=Math.ceil(price/100)*100+pick([0,100]); if(paid<price) paid+=100;}
+    const change=paid-price;
+    const paidChf=(paid/100).toFixed(2),priceChf=(price/100).toFixed(2),changeChf=(change/100).toFixed(2);
+    return{q:`Du zahlst ${paidChf} CHF.\nDer Preis ist ${priceChf} CHF.\nWieviel Rückgeld (in Rappen)?`,a:change,hint:`${paid} - ${price} = ${change} Rappen`,type:'number',topic:'geld'};
+  }
+
+  function mixedProblem(diff){
+    const topics=['addition','subtraction','multiplication','division','fractions','zeit','geld'];
+    const t=pick(topics);
+    return generate(t,diff);
+  }
+
+  function generate(topic,diff){
+    switch(topic){
+      case 'addition': return addition(diff);
+      case 'subtraction': return subtraction(diff);
+      case 'multiplication': return multiplication(diff);
+      case 'division': return division(diff);
+      case 'fractions': return fractions(diff);
+      case 'zeit': return zeit(diff);
+      case 'geld': return geld(diff);
+      case 'mixed': return mixedProblem(diff);
+      default: return addition(diff);
+    }
+  }
+
+  return {generate};
+})();
+
+// ═══════════════════════════════════════════════════
+// AUDIO — Web Audio API synthesized sounds
+// ═══════════════════════════════════════════════════
+const AUDIO = (() => {
+  let ctx=null;
+  function init(){ if(!ctx) try{ctx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){} }
+  function tone(freq,dur,type='triangle',vol=0.25,delay=0){
+    if(!ctx) return;
+    try{
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.connect(g);g.connect(ctx.destination);
+      o.type=type;o.frequency.value=freq;
+      const t=ctx.currentTime+delay;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+0.02);
+      g.gain.linearRampToValueAtTime(0,t+dur);
+      o.start(t);o.stop(t+dur+0.05);
+    }catch(e){}
+  }
+  function seq(notes){notes.forEach(([f,d,v,dl])=>tone(f,d,'triangle',v||0.25,dl||0));}
+  return {
+    init,
+    click(){ if(!STORE.get().soundOn) return; init(); tone(880,0.05,'triangle',0.15); },
+    correct(){ if(!STORE.get().soundOn) return; init(); seq([[523,0.1,0.2,0],[659,0.1,0.2,0.1],[784,0.15,0.25,0.2]]); },
+    wrong(){ if(!STORE.get().soundOn) return; init(); seq([[200,0.15,'sawtooth',0.2,0],[180,0.2,'sawtooth',0.15,0.1]]); },
+    levelup(){ if(!STORE.get().soundOn) return; init(); seq([[523,0.1,0.3,0],[587,0.1,0.3,0.1],[659,0.1,0.3,0.2],[784,0.1,0.3,0.3],[880,0.1,0.3,0.4],[1047,0.3,0.35,0.5]]); },
+    win(){ if(!STORE.get().soundOn) return; init(); seq([[784,0.15,0.3,0],[880,0.15,0.3,0.15],[1047,0.15,0.3,0.3],[1175,0.4,0.35,0.5]]); },
+    lose(){ if(!STORE.get().soundOn) return; init(); seq([[400,0.15,0.2,0],[350,0.15,0.2,0.15],[300,0.3,0.2,0.3]]); },
+    timerWarn(){ if(!STORE.get().soundOn) return; init(); seq([[880,0.06,0.15,0],[880,0.06,0.15,0.15],[880,0.06,0.15,0.3]]); },
+    unlock(){ if(!STORE.get().soundOn) return; init(); seq([[523,0.1,0.3,0],[659,0.1,0.3,0.1],[784,0.1,0.3,0.2],[1047,0.1,0.3,0.3],[1319,0.1,0.3,0.4],[1568,0.4,0.3,0.5]]); }
+  };
+})();
+
+// ═══════════════════════════════════════════════════
+// PARTICLES & UI HELPERS
+// ═══════════════════════════════════════════════════
+function spawnParticles(x,y,count=6){
+  const emojis=['✨','⭐','💫','🌟','✦','★'];
+  for(let i=0;i<count;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    p.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    p.style.left=(x+Math.random()*60-30)+'px';
+    p.style.top=(y+Math.random()*40-20)+'px';
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),900);
+  }
+}
+
+function showToast(msg,color='var(--purple)'){
+  document.querySelectorAll('.toast').forEach(t=>t.remove());
+  const t=document.createElement('div');
+  t.className='toast';t.textContent=msg;t.style.borderColor=color;
+  document.body.appendChild(t);
+  setTimeout(()=>{ t.style.opacity='0';t.style.transition='opacity .3s'; setTimeout(()=>t.remove(),400); },2200);
+}
+
+function showFeedback(msg,color){
+  const f=document.getElementById('feedback-div');
+  f.style.display='flex';
+  f.innerHTML=`<div class="feedback-msg" style="color:${color}">${msg}</div>`;
+  setTimeout(()=>{f.style.display='none';f.innerHTML='';},700);
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const s=document.getElementById(id);
+  if(s){ s.classList.add('active'); s.querySelector('.app-wrap,.welcome-content')?.classList.add('slide-in'); }
+}
+
+// ═══════════════════════════════════════════════════
+// NUMPAD — reusable input widget
+// ═══════════════════════════════════════════════════
+const NUMPAD = (() => {
+  let _current='', _onSubmit=null, _type='number';
+
+  function buildNumber(container, onSubmit){
+    _current=''; _onSubmit=onSubmit; _type='number';
+    container.innerHTML=`
+      <div class="numpad-display" id="np-display">?</div>
+      <div class="numpad">
+        ${[7,8,9,4,5,6,1,2,3].map(n=>`<button class="num-btn" data-np="${n}">${n}</button>`).join('')}
+        <button class="num-btn backspace" data-np="back">⌫</button>
+        <button class="num-btn" data-np="0">0</button>
+        <button class="num-btn confirm" data-np="confirm">✓</button>
+      </div>`;
+    updateDisplay();
+  }
+
+  function buildTime(container, onSubmit){
+    _current=''; _onSubmit=onSubmit; _type='time';
+    container.innerHTML=`
+      <div style="text-align:center;margin-bottom:8px;font-size:.8rem;color:var(--muted)">Antwort im Format HH:MM</div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px">
+        <input id="time-h" type="number" min="0" max="23" placeholder="HH" style="width:70px;background:var(--bg3);border:2px solid var(--border);border-radius:10px;padding:10px;font-size:1.5rem;color:#fff;text-align:center;outline:none">
+        <span style="font-size:2rem;font-weight:700;color:var(--purple)">:</span>
+        <input id="time-m" type="number" min="0" max="59" placeholder="MM" style="width:70px;background:var(--bg3);border:2px solid var(--border);border-radius:10px;padding:10px;font-size:1.5rem;color:#fff;text-align:center;outline:none">
+      </div>
+      <button class="btn btn-primary btn-full" data-np="confirm-time">✓ Bestätigen</button>`;
+  }
+
+  function updateDisplay(){
+    const d=document.getElementById('np-display');
+    if(d) d.textContent=_current||'?';
+  }
+
+  function handleInput(val){
+    if(val==='back'){ _current=_current.slice(0,-1); updateDisplay(); return; }
+    if(val==='confirm'){
+      if(_current===''){ showToast('Bitte eine Zahl eingeben!','var(--red)'); return; }
+      _onSubmit(parseInt(_current,10));
+      return;
+    }
+    if(val==='confirm-time'){
+      const h=document.getElementById('time-h')?.value;
+      const m=document.getElementById('time-m')?.value;
+      if(h===''||m===''){ showToast('Bitte Stunden und Minuten eingeben!','var(--red)'); return; }
+      const hh=String(parseInt(h,10)).padStart(2,'0');
+      const mm=String(parseInt(m,10)).padStart(2,'0');
+      _onSubmit(`${hh}:${mm}`);
+      return;
+    }
+    if(_current.length<6){ _current+=val; updateDisplay(); }
+  }
+
+  function flash(ok){
+    const d=document.getElementById('np-display');
+    if(!d) return;
+    d.classList.remove('correct','wrong');
+    void d.offsetWidth;
+    d.classList.add(ok?'correct':'wrong');
+    setTimeout(()=>{ d.classList.remove('correct','wrong'); _current=''; updateDisplay(); },600);
+  }
+
+  return {buildNumber, buildTime, handleInput, flash};
+})();
+
+// ═══════════════════════════════════════════════════
+// RENDER FUNCTIONS
+// ═══════════════════════════════════════════════════
+function renderHub(){
+  const d=STORE.get();
+  const ch=CONFIG.CHARS[d.activeChar];
+  const level=STORE.getLevel(d.xp);
+  const xpNext=STORE.getXPForNextLevel(d.xp);
+  const xpPrev=level>1?CONFIG.XP_THRESHOLDS[level-1]:0;
+  const xpPct=xpNext>xpPrev?Math.round(((d.xp-xpPrev)/(xpNext-xpPrev))*100):100;
+  const weekDone=d.weeklyDone===STORE.getWeekId();
+
+  document.getElementById('hub-content').innerHTML=`
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+      <h1 style="font-size:1.3rem;font-weight:900"><span class="kpop" style="background:linear-gradient(90deg,var(--pink),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent">K-Pop</span> Dämonenjäger</h1>
+      <button class="btn btn-ghost btn-sm" data-action="toggle-sound">${d.soundOn?'🔊':'🔇'}</button>
+    </div>
+    <div class="hub-header card card-glow">
+      <div class="hub-avatar-wrap">
+        <div class="char-avatar ${ch.color}" style="width:72px;height:72px;font-size:2.2rem">${ch.emoji}</div>
+        <div class="hub-level">Lv.${level}</div>
+      </div>
+      <div class="hub-info">
+        <div class="hub-name">${d.playerName}</div>
+        <div style="font-size:.8rem;color:var(--muted)">${ch.name} · ${ch.title}</div>
+        <div class="xp-wrap" style="margin-top:8px"><div class="xp-fill" style="width:${xpPct}%"></div></div>
+        <div class="xp-label"><span>${d.xp} XP</span><span>Nächstes Lv: ${xpNext}</span></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin:12px 0;text-align:center">
+      <div class="card" style="flex:1"><div style="font-size:1.4rem;font-weight:900;color:var(--gold)">${d.totalStars}</div><div style="font-size:.7rem;color:var(--muted)">⭐ Sterne</div></div>
+      <div class="card" style="flex:1"><div style="font-size:1.4rem;font-weight:900;color:var(--red)">${d.demonsDefeated}</div><div style="font-size:.7rem;color:var(--muted)">👹 Besiegt</div></div>
+      <div class="card" style="flex:1"><div style="font-size:1.4rem;font-weight:900;color:var(--green)">${d.totalCorrect}</div><div style="font-size:.7rem;color:var(--muted)">✓ Richtig</div></div>
+    </div>
+    <div class="mode-buttons">
+      <div class="mode-btn" data-action="go-battle">
+        <span class="mode-icon">⚔️</span>
+        <div class="mode-text">
+          <div class="mode-title">Dämonenkampf</div>
+          <div class="mode-desc">Timed-Modus · Besiege Dämonen!</div>
+        </div>
+        <span class="mode-badge">10 Aufg.</span>
+      </div>
+      <div class="mode-btn" data-action="go-dojo">
+        <span class="mode-icon">🥋</span>
+        <div class="mode-text">
+          <div class="mode-title">Trainingsdojo</div>
+          <div class="mode-desc">Ohne Timer · Tipps verfügbar</div>
+        </div>
+        <span class="mode-badge cyan">10 Aufg.</span>
+      </div>
+      <div class="mode-btn" data-action="go-weekly" ${weekDone?'style="opacity:.6"':''}>
+        <span class="mode-icon">⭐</span>
+        <div class="mode-text">
+          <div class="mode-title">Wochenaufgabe</div>
+          <div class="mode-desc">${weekDone?'Diese Woche erledigt ✓':'7 Aufgaben · 3× XP Bonus!'}</div>
+        </div>
+        <span class="mode-badge gold">${weekDone?'✓':'3× XP'}</span>
+      </div>
+    </div>
+    <div class="bottom-row">
+      <button class="btn btn-ghost btn-full" data-action="go-chars">👤 Charaktere</button>
+      <button class="btn btn-ghost btn-full" data-action="go-dash">📊 Fortschritt</button>
+    </div>`;
+}
+
+function renderChars(){
+  const d=STORE.get();
+  const level=STORE.getLevel(d.xp);
+  document.getElementById('chars-grid').innerHTML=Object.values(CONFIG.CHARS).map(ch=>{
+    const unlocked=d.unlockedChars.includes(ch.id||ch.name.toLowerCase());
+    const id=Object.keys(CONFIG.CHARS).find(k=>CONFIG.CHARS[k]===ch);
+    const isActive=d.activeChar===id;
+    const canUnlock=level>=ch.unlockLevel;
+    return `<div class="char-card ${isActive?'selected':''} ${!unlocked?'locked-card':''}" data-action="${unlocked?'select-char':'try-unlock'}" data-char="${id}">
+      <div class="char-avatar ${ch.color}" style="width:70px;height:70px;font-size:2.2rem;${!unlocked?'filter:grayscale(1);opacity:.5':''}">${unlocked?ch.emoji:'🔒'}</div>
+      <div class="char-name">${ch.name}</div>
+      <div class="char-title" style="color:var(--muted);font-size:.75rem">${ch.title}</div>
+      ${isActive?'<div style="color:var(--gold);font-size:.75rem;margin-top:4px">✦ Aktiv</div>':''}
+      ${!unlocked?`<div class="lock-info">${canUnlock?'Tippen zum freischalten!':'Ab Level '+ch.unlockLevel}</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+function renderTopics(mode){
+  const d=STORE.get();
+  document.getElementById('topic-screen-title').textContent=
+    mode==='battle'?'⚔️ Thema wählen':mode==='dojo'?'🥋 Thema wählen':'⭐ Wochenthema';
+  document.getElementById('topic-grid').innerHTML=CONFIG.TOPICS.map(t=>{
+    const p=d.progress[t]||{correct:0,total:0};
+    const mastery=STORE.mastery(t);
+    const stars='★'.repeat(mastery)+'☆'.repeat(5-mastery);
+    const pct=p.total>0?Math.round((p.correct/p.total)*100):0;
+    return `<div class="topic-card" data-action="select-topic" data-topic="${t}">
+      <div class="topic-icon">${CONFIG.TOPIC_ICONS[t]}</div>
+      <div class="topic-name">${CONFIG.TOPIC_NAMES[t]}</div>
+      <div class="topic-mastery"><span style="color:var(--gold);font-size:.8rem">${stars}</span></div>
+      ${p.total>0?`<div style="font-size:.7rem;color:var(--muted);margin-top:2px">${pct}% richtig</div>`:'<div style="font-size:.7rem;color:var(--muted);margin-top:2px">Noch nicht geübt</div>'}
+    </div>`;
+  }).join('');
+}
+
+function renderDash(){
+  const d=STORE.get();
+  const level=STORE.getLevel(d.xp);
+  const earned=CONFIG.ACHIEVEMENTS.filter(a=>d.achievements.includes(a.id));
+  document.getElementById('dash-content').innerHTML=`
+    <div class="card card-glow" style="margin-bottom:16px">
+      <div class="section-title">📈 Themen-Fortschritt</div>
+      ${CONFIG.TOPICS.filter(t=>t!=='mixed').map(t=>{
+        const p=d.progress[t]||{correct:0,total:0};
+        const pct=p.total>0?Math.round((p.correct/p.total)*100):0;
+        return `<div class="mastery-row">
+          <div class="mastery-icon">${CONFIG.TOPIC_ICONS[t]}</div>
+          <div class="mastery-info">
+            <div class="mastery-name">${CONFIG.TOPIC_NAMES[t]}</div>
+            <div class="mastery-bar-wrap"><div class="mastery-bar-fill" style="width:${pct}%"></div></div>
+          </div>
+          <div class="mastery-pct">${pct}%</div>
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="card card-glow" style="margin-bottom:16px">
+      <div class="section-title">🏆 Erfolge (${earned.length}/${CONFIG.ACHIEVEMENTS.length})</div>
+      <div class="achievement-grid">
+        ${CONFIG.ACHIEVEMENTS.map(a=>`
+          <div class="ach-badge ${d.achievements.includes(a.id)?'earned':''}">
+            <div class="ach-icon">${a.icon}</div>
+            <div class="ach-text"><div class="ach-name">${a.name}</div><div class="ach-desc">${a.desc}</div></div>
+          </div>`).join('')}
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:16px;text-align:center">
+      <div style="font-size:.85rem;color:var(--muted);margin-bottom:8px">Gesamt-Statistik</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+        <div><div style="font-size:1.5rem;font-weight:900;color:var(--cyan)">${level}</div><div style="font-size:.7rem;color:var(--muted)">Level</div></div>
+        <div><div style="font-size:1.5rem;font-weight:900;color:var(--gold)">${d.totalStars}</div><div style="font-size:.7rem;color:var(--muted)">Sterne</div></div>
+        <div><div style="font-size:1.5rem;font-weight:900;color:var(--red)">${d.demonsDefeated}</div><div style="font-size:.7rem;color:var(--muted)">Dämonen</div></div>
+      </div>
+    </div>
+    <button class="btn btn-danger btn-sm" style="width:100%" data-action="reset-confirm">🗑️ Spielstand zurücksetzen</button>`;
+}
+
+// ═══════════════════════════════════════════════════
+// GAME STATE
+// ═══════════════════════════════════════════════════
+const GAME = (() => {
+  let state={};
+  const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+  const pick=arr=>arr[rnd(0,arr.length-1)];
+
+  function randomDemon(){ return pick(CONFIG.DEMONS); }
+
+  // ── checkAchievements ──
+  function checkAchievements(){
+    const d=STORE.get();
+    const add=(id)=>{
+      if(!d.achievements.includes(id)){
+        STORE.update(s=>{ if(!s.achievements.includes(id)) s.achievements.push(id); });
+        const a=CONFIG.ACHIEVEMENTS.find(x=>x.id===id);
+        if(a){ showToast(`🏆 ${a.icon} ${a.name}!`,'var(--gold)'); AUDIO.unlock(); }
+      }
+    };
+    const level=STORE.getLevel(d.xp);
+    if(d.totalCorrect>=1) add('first_win');
+    if(d.achievements.includes('streak3')||state.maxStreak>=3) add('streak3');
+    if(d.achievements.includes('streak5')||state.maxStreak>=5) add('streak5');
+    if(d.demonsDefeated>=10) add('demon10');
+    if(state.perfectRound) add('perfect');
+    if(level>=5) add('level5');
+    if(d.weeklyDone===STORE.getWeekId()) add('weekly');
+    const allPracticed=CONFIG.TOPICS.filter(t=>t!=='mixed').every(t=>d.progress[t]&&d.progress[t].total>0);
+    if(allPracticed) add('all_topics');
+    if(d.totalStars>=100) add('stars100');
+    if(d.lunaFights>=10) add('luna_fan');
+  }
+
+  // ── awardXP ──
+  function awardXP(amount){
+    const prevLevel=STORE.getLevel(STORE.get().xp);
+    STORE.update(s=>{ s.xp+=amount; s.level=STORE.getLevel(s.xp); });
+    const newLevel=STORE.getLevel(STORE.get().xp);
+    if(newLevel>prevLevel){
+      showLevelUp(newLevel);
+      checkCharUnlocks(newLevel);
+    }
+  }
+
+  function checkCharUnlocks(level){
+    const d=STORE.get();
+    Object.entries(CONFIG.CHARS).forEach(([id,ch])=>{
+      if(ch.unlockLevel>0&&level>=ch.unlockLevel&&!d.unlockedChars.includes(id)){
+        STORE.update(s=>{ if(!s.unlockedChars.includes(id)) s.unlockedChars.push(id); });
+        setTimeout(()=>{
+          AUDIO.unlock();
+          showToast(`🎉 ${ch.emoji} ${ch.name} freigeschaltet! Level ${ch.unlockLevel} erreicht!`,'var(--gold)');
+        },1500);
+      }
+    });
+  }
+
+  function showLevelUp(level){
+    const d=STORE.get();
+    const ch=CONFIG.CHARS[d.activeChar];
+    AUDIO.levelup();
+    const ov=document.createElement('div');
+    ov.className='levelup-overlay';
+    ov.innerHTML=`<div class="levelup-content">
+      <div class="levelup-title">✦ LEVEL UP! ✦</div>
+      <div class="levelup-char">${ch.emoji}</div>
+      <div style="font-size:1.5rem;font-weight:700;color:var(--white)">${ch.name} → Level ${level}!</div>
+      <div style="color:var(--muted);margin-top:8px">${level>=5&&level<12?'Sora fast freigeschaltet!':level>=12&&level<25?'Mira fast freigeschaltet!':level>=25?'Kaia freigeschaltet!':''}</div>
+      <button class="btn btn-gold" style="margin-top:20px" onclick="this.parentElement.parentElement.remove()">✨ Weiter!</button>
+    </div>`;
+    document.body.appendChild(ov);
+  }
+
+  // ══════════════════════════════════
+  // BATTLE MODE
+  // ══════════════════════════════════
+  const BATTLE = {
+    topic:null,diff:null,demon:null,
+    problems:10,current:0,correct:0,streak:0,maxStreak:0,
+    demonHP:10,demonMaxHP:10,charHP:10,charMaxHP:10,
+    timer:null,timeLeft:20,totalTime:20,
+    problem:null,answered:false,
+
+    start(topic,diff){
+      this.topic=topic; this.diff=diff;
+      this.demon=randomDemon();
+      this.problems=10; this.current=0; this.correct=0;
+      this.streak=0; this.maxStreak=0;
+      this.demonHP=10; this.demonMaxHP=10;
+      this.charHP=10; this.charMaxHP=10;
+      state.maxStreak=0; state.perfectRound=false;
+
+      // Track luna fights
+      if(STORE.get().activeChar==='luna') STORE.update(s=>{ s.lunaFights=(s.lunaFights||0)+1; });
+
+      showScreen('s-battle');
+      this.updateHeader();
+      this.nextProblem();
+    },
+
+    updateHeader(){
+      const d=STORE.get();
+      const ch=CONFIG.CHARS[d.activeChar];
+      const av=document.getElementById('battle-char-avatar');
+      if(av){ av.className=`char-avatar ${ch.color}`; av.style.cssText='width:65px;height:65px;font-size:2rem'; av.textContent=ch.emoji; }
+      const cn=document.getElementById('battle-char-name');
+      if(cn) cn.textContent=ch.name;
+      document.getElementById('demon-emoji').textContent=this.demon.emoji;
+      document.getElementById('demon-name-text').textContent=this.demon.name;
+      this.updateHPBars();
+    },
+
+    updateHPBars(){
+      const cp=Math.round((this.charHP/this.charMaxHP)*100);
+      const dp=Math.round((this.demonHP/this.demonMaxHP)*100);
+      document.getElementById('char-hp-bar').style.width=cp+'%';
+      document.getElementById('char-hp-text').textContent=`${this.charHP}/${this.charMaxHP}`;
+      document.getElementById('demon-hp-bar').style.width=dp+'%';
+      document.getElementById('demon-hp-text').textContent=`${this.demonHP}/${this.demonMaxHP}`;
+      document.getElementById('battle-prob-count').textContent=`${this.current+1}/10`;
+      const sb=document.getElementById('battle-streak');
+      if(sb) sb.textContent=this.streak>=3?`🔥×${this.streak}`:'';
+    },
+
+    nextProblem(){
+      if(this.current>=this.problems){ this.end(); return; }
+      this.problem=MATH.generate(this.topic,this.diff);
+      this.answered=false;
+      this.timeLeft=20; this.totalTime=20;
+
+      document.getElementById('battle-question').textContent=this.problem.q;
+      const area=document.getElementById('battle-input-area');
+
+      if(this.problem.type==='time'){
+        NUMPAD.buildTime(area,(ans)=>this.submitAnswer(ans));
+      } else {
+        NUMPAD.buildNumber(area,(ans)=>this.submitAnswer(ans));
+      }
+
+      this.updateHPBars();
+      this.startTimer();
+    },
+
+    startTimer(){
+      clearInterval(this.timer);
+      this.updateTimerBar();
+      this.timer=setInterval(()=>{
+        this.timeLeft--;
+        this.updateTimerBar();
+        if(this.timeLeft<=5) AUDIO.timerWarn();
+        if(this.timeLeft<=0){ clearInterval(this.timer); this.timeout(); }
+      },1000);
+    },
+
+    updateTimerBar(){
+      const bar=document.getElementById('battle-timer-bar');
+      const txt=document.getElementById('battle-timer-text');
+      if(!bar) return;
+      const pct=(this.timeLeft/this.totalTime)*100;
+      bar.style.width=pct+'%';
+      bar.className='timer-fill'+(this.timeLeft<=8?' urgent':'');
+      if(txt) txt.textContent=this.timeLeft+'s';
+    },
+
+    timeout(){
+      if(this.answered) return;
+      this.answered=true;
+      this.streak=0;
+      this.demonHP=Math.min(this.demonMaxHP,this.demonHP+1);
+      AUDIO.wrong();
+      showFeedback('⏰ Zeit!','var(--red)');
+      STORE.update(s=>{ s.progress[this.topic].total++; });
+      this.current++;
+      setTimeout(()=>this.nextProblem(),800);
+    },
+
+    submitAnswer(ans){
+      if(this.answered) return;
+      clearInterval(this.timer);
+      this.answered=true;
+      this.current++;
+
+      const correct=this.problem.type==='time'
+        ? String(ans)===String(this.problem.a)
+        : parseInt(ans,10)===this.problem.a;
+
+      STORE.update(s=>{
+        s.progress[this.topic].total++;
+        if(correct){ s.progress[this.topic].correct++; s.totalCorrect++; }
+      });
+
+      if(correct){
+        this.correct++;
+        this.streak++;
+        this.maxStreak=Math.max(this.maxStreak,this.streak);
+        state.maxStreak=Math.max(state.maxStreak||0,this.streak);
+        this.demonHP=Math.max(0,this.demonHP-1);
+        AUDIO.correct();
+        NUMPAD.flash(true);
+        showFeedback('✓ Richtig! ⚔️','var(--green)');
+        spawnParticles(window.innerWidth/2,window.innerHeight/2,6);
+        if(this.demonHP===0){
+          STORE.update(s=>{ s.demonsDefeated++; });
+          this.demonHP=this.demonMaxHP;
+          this.demon=randomDemon();
+          setTimeout(()=>{
+            showToast(`👹 ${this.demon.name} erscheint!`,'var(--red)');
+            document.getElementById('demon-emoji').textContent=this.demon.emoji;
+            document.getElementById('demon-name-text').textContent=this.demon.name;
+          },500);
+        }
+      } else {
+        this.streak=0;
+        this.charHP=Math.max(0,this.charHP-1);
+        AUDIO.wrong();
+        NUMPAD.flash(false);
+        showFeedback(`✗  Antwort: ${this.problem.a}`,'var(--red)');
+      }
+      this.updateHPBars();
+      setTimeout(()=>this.nextProblem(),900);
+    },
+
+    end(){
+      clearInterval(this.timer);
+      const stars=this.correct>=9?3:this.correct>=6?2:this.correct>=3?1:0;
+      if(this.correct===10) state.perfectRound=true;
+      const xpBase=this.diff==='leicht'?10:this.diff==='mittel'?20:35;
+      const xpEarned=this.correct*xpBase+(stars*15);
+      STORE.update(s=>{ s.totalStars+=stars; });
+      awardXP(xpEarned);
+      checkAchievements();
+
+      const d=STORE.get();
+      const ch=CONFIG.CHARS[d.activeChar];
+      const won=this.demonHP<5;
+      if(won) AUDIO.win(); else AUDIO.lose();
+
+      document.getElementById('results-title').textContent=won?'🎉 Sieg!':'💪 Weiterkämpfen!';
+      document.getElementById('results-char').textContent=ch.emoji;
+      document.getElementById('results-msg').textContent=won?ch.winLine:ch.loseLine;
+
+      const starsEl=document.getElementById('results-stars');
+      starsEl.querySelectorAll('.star').forEach((s,i)=>{
+        if(i<stars){ setTimeout(()=>{ s.classList.add('earned'); spawnParticles(s.getBoundingClientRect().left,s.getBoundingClientRect().top,3); },i*300+200); }
+      });
+
+      document.getElementById('results-stats').innerHTML=`
+        <div class="stat-box"><div class="stat-val" style="color:var(--green)">${this.correct}/10</div><div class="stat-lbl">Richtig</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--gold)">+${xpEarned}</div><div class="stat-lbl">XP</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--gold)">${stars}⭐</div><div class="stat-lbl">Sterne</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--red)">${STORE.get().demonsDefeated}</div><div class="stat-lbl">Gesamt 👹</div></div>`;
+
+      // store last mode for "play again"
+      state.lastMode='battle'; state.lastTopic=this.topic; state.lastDiff=this.diff;
+      showScreen('s-results');
+    }
+  };
+
+  // ══════════════════════════════════
+  // DOJO MODE
+  // ══════════════════════════════════
+  const DOJO = {
+    topic:null,diff:null,problems:10,current:0,correct:0,
+    problem:null,answered:false,
+
+    start(topic,diff){
+      this.topic=topic; this.diff=diff;
+      this.problems=10; this.current=0; this.correct=0;
+      this.answered=false;
+      showScreen('s-dojo');
+      this.renderDots();
+      this.nextProblem();
+    },
+
+    renderDots(){
+      const dots=document.getElementById('dojo-dots');
+      if(!dots) return;
+      dots.innerHTML=Array.from({length:this.problems},(_,i)=>`<div class="dot ${i<this.current?'correct':i===this.current?'current':''}" id="dot-${i}"></div>`).join('');
+    },
+
+    updateDot(ok){
+      const dot=document.getElementById(`dot-${this.current-1}`);
+      if(dot){ dot.classList.remove('current'); dot.classList.add(ok?'correct':'wrong'); }
+      const next=document.getElementById(`dot-${this.current}`);
+      if(next) next.classList.add('current');
+    },
+
+    nextProblem(){
+      if(this.current>=this.problems){ this.end(); return; }
+      this.problem=MATH.generate(this.topic,this.diff);
+      this.answered=false;
+      const hintEl=document.getElementById('dojo-hint');
+      if(hintEl){ hintEl.classList.remove('show'); hintEl.textContent=''; }
+      const fb=document.getElementById('dojo-feedback');
+      if(fb) fb.style.display='none';
+      document.getElementById('dojo-question').textContent=this.problem.q;
+      document.getElementById('dojo-count').textContent=`${this.current+1}/${this.problems}`;
+
+      const area=document.getElementById('dojo-input-area');
+      if(this.problem.type==='time'){
+        NUMPAD.buildTime(area,(ans)=>this.submitAnswer(ans));
+      } else {
+        NUMPAD.buildNumber(area,(ans)=>this.submitAnswer(ans));
+      }
+      this.renderDots();
+    },
+
+    showHint(){
+      const h=document.getElementById('dojo-hint');
+      if(h){ h.textContent='💡 '+this.problem.hint; h.classList.add('show'); }
+    },
+
+    submitAnswer(ans){
+      if(this.answered) return;
+      this.answered=true;
+      this.current++;
+
+      const correct=this.problem.type==='time'
+        ? String(ans)===String(this.problem.a)
+        : parseInt(ans,10)===this.problem.a;
+
+      STORE.update(s=>{
+        s.progress[this.topic].total++;
+        if(correct){ s.progress[this.topic].correct++; s.totalCorrect++; }
+      });
+
+      const fb=document.getElementById('dojo-feedback');
+      if(correct){
+        this.correct++;
+        AUDIO.correct();
+        NUMPAD.flash(true);
+        spawnParticles(window.innerWidth/2,200,4);
+        if(fb){ fb.style.display='block'; fb.style.background='rgba(57,255,20,.1)'; fb.style.color='var(--green)'; fb.style.border='1.5px solid var(--green)'; fb.textContent='✓ Richtig! Super gemacht! 🎉'; }
+        const xpGain=this.diff==='leicht'?5:this.diff==='mittel'?10:20;
+        awardXP(xpGain);
+        STORE.update(s=>{ s.totalStars+=1; });
+      } else {
+        AUDIO.wrong();
+        NUMPAD.flash(false);
+        if(fb){ fb.style.display='block'; fb.style.background='rgba(255,68,68,.1)'; fb.style.color='var(--red)'; fb.style.border='1.5px solid var(--red)'; fb.textContent=`✗ Die richtige Antwort ist: ${this.problem.a}`; }
+      }
+      this.updateDot(correct);
+      state.maxStreak=Math.max(state.maxStreak||0,this.correct);
+      setTimeout(()=>this.nextProblem(),1200);
+    },
+
+    end(){
+      checkAchievements();
+      const d=STORE.get();
+      const ch=CONFIG.CHARS[d.activeChar];
+      document.getElementById('results-title').textContent='🥋 Training beendet!';
+      document.getElementById('results-char').textContent=ch.emoji;
+      document.getElementById('results-msg').textContent=`${this.correct}/10 richtig! ${this.correct>=8?'Fantastisch!':this.correct>=5?'Gut gemacht!':'Weiter üben!'}`;
+      const starsEl=document.getElementById('results-stars');
+      const stars=this.correct>=9?3:this.correct>=6?2:this.correct>=3?1:0;
+      starsEl.querySelectorAll('.star').forEach((s,i)=>{
+        if(i<stars) setTimeout(()=>s.classList.add('earned'),i*300+200);
+      });
+      document.getElementById('results-stats').innerHTML=`
+        <div class="stat-box"><div class="stat-val" style="color:var(--green)">${this.correct}/10</div><div class="stat-lbl">Richtig</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--gold)">+${this.correct*10}</div><div class="stat-lbl">XP</div></div>`;
+      state.lastMode='dojo'; state.lastTopic=this.topic; state.lastDiff=this.diff;
+      showScreen('s-results');
+    }
+  };
+
+  // ══════════════════════════════════
+  // WEEKLY MODE
+  // ══════════════════════════════════
+  const WEEKLY = {
+    problems:[],current:0,correct:0,timer:null,timeLeft:30,totalTime:30,answered:false,
+    problem:null,
+
+    start(){
+      this.problems=[]; this.current=0; this.correct=0; this.answered=false;
+      // generate 7 mixed schwer problems
+      for(let i=0;i<7;i++) this.problems.push(MATH.generate('mixed','schwer'));
+      document.getElementById('weekly-week-text').textContent='Woche '+STORE.getWeekId();
+      this.renderDots();
+      showScreen('s-weekly');
+      this.nextProblem();
+    },
+
+    renderDots(){
+      const dots=document.getElementById('weekly-dots');
+      if(!dots) return;
+      dots.innerHTML=Array.from({length:7},(_,i)=>`<div class="dot ${i<this.current?'correct':i===this.current?'current':''}" id="wdot-${i}"></div>`).join('');
+    },
+
+    nextProblem(){
+      if(this.current>=7){ this.end(); return; }
+      this.problem=this.problems[this.current];
+      this.answered=false;
+      this.timeLeft=30; this.totalTime=30;
+      document.getElementById('weekly-question').textContent=this.problem.q;
+      document.getElementById('weekly-prob-count').textContent=`${this.current+1}/7`;
+      const area=document.getElementById('weekly-input-area');
+      if(this.problem.type==='time'){
+        NUMPAD.buildTime(area,(ans)=>this.submitAnswer(ans));
+      } else {
+        NUMPAD.buildNumber(area,(ans)=>this.submitAnswer(ans));
+      }
+      this.renderDots();
+      this.startTimer();
+    },
+
+    startTimer(){
+      clearInterval(this.timer);
+      this.updateTimerBar();
+      this.timer=setInterval(()=>{
+        this.timeLeft--;
+        this.updateTimerBar();
+        if(this.timeLeft<=5) AUDIO.timerWarn();
+        if(this.timeLeft<=0){ clearInterval(this.timer); this.timeout(); }
+      },1000);
+    },
+
+    updateTimerBar(){
+      const bar=document.getElementById('weekly-timer-bar');
+      const txt=document.getElementById('weekly-timer-text');
+      if(!bar) return;
+      const pct=(this.timeLeft/this.totalTime)*100;
+      bar.style.width=pct+'%';
+      bar.className='timer-fill'+(this.timeLeft<=8?' urgent':'');
+      if(txt) txt.textContent=this.timeLeft+'s';
+    },
+
+    timeout(){
+      if(this.answered) return;
+      this.answered=true;
+      AUDIO.wrong();
+      showFeedback('⏰ Zeit!','var(--red)');
+      STORE.update(s=>{ s.progress[this.problem.topic].total++; });
+      const dot=document.getElementById(`wdot-${this.current}`);
+      if(dot){ dot.classList.remove('current'); dot.classList.add('wrong'); }
+      this.current++;
+      setTimeout(()=>this.nextProblem(),800);
+    },
+
+    submitAnswer(ans){
+      if(this.answered) return;
+      clearInterval(this.timer);
+      this.answered=true;
+
+      const correct=this.problem.type==='time'
+        ? String(ans)===String(this.problem.a)
+        : parseInt(ans,10)===this.problem.a;
+
+      STORE.update(s=>{
+        s.progress[this.problem.topic].total++;
+        if(correct){ s.progress[this.problem.topic].correct++; s.totalCorrect++; }
+      });
+
+      const dot=document.getElementById(`wdot-${this.current}`);
+      this.current++;
+      if(correct){
+        this.correct++;
+        AUDIO.correct();
+        NUMPAD.flash(true);
+        spawnParticles(window.innerWidth/2,window.innerHeight/2,8);
+        showFeedback('✓ Richtig! ✨','var(--green)');
+        if(dot){ dot.classList.remove('current'); dot.classList.add('correct'); }
+      } else {
+        AUDIO.wrong();
+        NUMPAD.flash(false);
+        showFeedback(`✗ Antwort: ${this.problem.a}`,'var(--red)');
+        if(dot){ dot.classList.remove('current'); dot.classList.add('wrong'); }
+      }
+      const next=document.getElementById(`wdot-${this.current}`);
+      if(next) next.classList.add('current');
+      setTimeout(()=>this.nextProblem(),900);
+    },
+
+    end(){
+      clearInterval(this.timer);
+      STORE.update(s=>{ s.weeklyDone=STORE.getWeekId(); });
+      const tier=this.correct>=7?'🥇 Gold!':this.correct>=6?'🥈 Silber!':this.correct>=4?'🥉 Bronze!':'Weiter üben!';
+      const xpEarned=this.correct*30;
+      STORE.update(s=>{ s.totalStars+=Math.floor(this.correct/2); });
+      awardXP(xpEarned);
+      checkAchievements();
+      AUDIO.win();
+
+      const d=STORE.get();
+      const ch=CONFIG.CHARS[d.activeChar];
+      document.getElementById('results-title').textContent=`⭐ ${tier}`;
+      document.getElementById('results-char').textContent=ch.emoji;
+      document.getElementById('results-msg').textContent=`${this.correct}/7 richtig! ${xpEarned} XP (3× Bonus!)`;
+      const starsEl=document.getElementById('results-stars');
+      const stars=this.correct>=7?3:this.correct>=5?2:this.correct>=3?1:0;
+      starsEl.querySelectorAll('.star').forEach((s,i)=>{
+        if(i<stars) setTimeout(()=>{ s.classList.add('earned'); spawnParticles(s.getBoundingClientRect().left,s.getBoundingClientRect().top,4); },i*300+200);
+      });
+      document.getElementById('results-stats').innerHTML=`
+        <div class="stat-box"><div class="stat-val" style="color:var(--green)">${this.correct}/7</div><div class="stat-lbl">Richtig</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--gold)">+${xpEarned}</div><div class="stat-lbl">XP (3×!)</div></div>`;
+      state.lastMode='weekly';
+      showScreen('s-results');
+    }
+  };
+
+  return {BATTLE, DOJO, WEEKLY, state, checkAchievements, awardXP};
+})();
+
+// ═══════════════════════════════════════════════════
+// APP — init, event routing, sparkles
+// ═══════════════════════════════════════════════════
+(function APP(){
+
+  // ── Sparkle background on welcome ──
+  function initSparkles(){
+    const bg=document.getElementById('sparkle-bg');
+    if(!bg) return;
+    for(let i=0;i<30;i++){
+      const sp=document.createElement('div');
+      sp.className='sp';
+      sp.style.left=Math.random()*100+'%';
+      sp.style.width=sp.style.height=(Math.random()*4+2)+'px';
+      sp.style.animationDuration=(Math.random()*8+6)+'s';
+      sp.style.animationDelay=(Math.random()*8)+'s';
+      sp.style.background=['var(--gold)','var(--pink)','var(--cyan)','var(--purple)'][Math.floor(Math.random()*4)];
+      bg.appendChild(sp);
+    }
+  }
+
+  // ── Current mode tracking ──
+  let currentMode='battle';
+  let currentTopic='addition';
+
+  // ── Click / touch event delegation ──
+  document.body.addEventListener('click',function(e){
+    const el=e.target.closest('[data-action],[data-np],[data-diff],[data-char],[data-topic]');
+    if(!el) return;
+    AUDIO.init();
+
+    // Numpad
+    if(el.dataset.np!==undefined){
+      NUMPAD.handleInput(el.dataset.np);
+      return;
+    }
+
+    const action=el.dataset.action;
+
+    // ── Numpad confirm-time is in the DOM without data-action ──
+    if(el.dataset.np==='confirm-time'){ NUMPAD.handleInput('confirm-time'); return; }
+
+    switch(action){
+
+      case 'start-game': {
+        const inp=document.getElementById('player-name-input');
+        const name=(inp?.value||'').trim()||'Jägerin';
+        STORE.update(s=>{ s.playerName=name; });
+        renderHub();
+        showScreen('s-hub');
+        break;
+      }
+
+      case 'back-hub':
+        clearTimers();
+        renderHub();
+        showScreen('s-hub');
+        break;
+
+      case 'back-topic':
+        showScreen('s-topic');
+        break;
+
+      case 'go-battle':
+        currentMode='battle';
+        AUDIO.click();
+        renderTopics('battle');
+        showScreen('s-topic');
+        break;
+
+      case 'go-dojo':
+        currentMode='dojo';
+        AUDIO.click();
+        renderTopics('dojo');
+        showScreen('s-topic');
+        break;
+
+      case 'go-weekly': {
+        const d=STORE.get();
+        if(d.weeklyDone===STORE.getWeekId()){
+          showToast('Diese Woche bereits erledigt! Komm nächste Woche wieder! ⭐','var(--gold)');
+          return;
+        }
+        currentMode='weekly';
+        AUDIO.click();
+        GAME.WEEKLY.start();
+        break;
+      }
+
+      case 'go-chars':
+        AUDIO.click();
+        renderChars();
+        showScreen('s-chars');
+        break;
+
+      case 'go-dash':
+        AUDIO.click();
+        renderDash();
+        showScreen('s-dash');
+        break;
+
+      case 'select-topic': {
+        currentTopic=el.dataset.topic;
+        AUDIO.click();
+        if(currentMode==='weekly'){
+          GAME.WEEKLY.start();
+        } else {
+          showScreen('s-diff');
+        }
+        break;
+      }
+
+      case 'set-diff': {
+        const diff=el.dataset.diff;
+        AUDIO.click();
+        if(currentMode==='battle'){
+          GAME.BATTLE.start(currentTopic,diff);
+        } else if(currentMode==='dojo'){
+          GAME.DOJO.start(currentTopic,diff);
+        }
+        break;
+      }
+
+      case 'select-char': {
+        const charId=el.dataset.char;
+        const d=STORE.get();
+        if(d.unlockedChars.includes(charId)){
+          STORE.update(s=>{ s.activeChar=charId; });
+          const ch=CONFIG.CHARS[charId];
+          showToast(`${ch.emoji} ${ch.name} ausgewählt!`,'var(--gold)');
+          AUDIO.click();
+          renderChars();
+        }
+        break;
+      }
+
+      case 'try-unlock': {
+        const charId=el.dataset.char;
+        const ch=CONFIG.CHARS[charId];
+        const level=STORE.getLevel(STORE.get().xp);
+        if(level>=ch.unlockLevel){
+          STORE.update(s=>{ if(!s.unlockedChars.includes(charId)) s.unlockedChars.push(charId); s.activeChar=charId; });
+          AUDIO.unlock();
+          spawnParticles(e.clientX,e.clientY,12);
+          showToast(`🎉 ${ch.emoji} ${ch.name} freigeschaltet!`,'var(--gold)');
+          renderChars();
+        } else {
+          showToast(`${ch.emoji} ${ch.name} wird bei Level ${ch.unlockLevel} freigeschaltet!`,'var(--purple)');
+        }
+        break;
+      }
+
+      case 'show-hint':
+        GAME.DOJO.showHint();
+        break;
+
+      case 'quit-battle':
+        clearTimers();
+        renderHub();
+        showScreen('s-hub');
+        break;
+
+      case 'quit-dojo':
+        renderHub();
+        showScreen('s-hub');
+        break;
+
+      case 'quit-weekly':
+        clearTimers();
+        renderHub();
+        showScreen('s-hub');
+        break;
+
+      case 'play-again': {
+        const lm=GAME.state.lastMode;
+        const lt=GAME.state.lastTopic;
+        const ld=GAME.state.lastDiff;
+        // Reset result stars
+        document.querySelectorAll('.star').forEach(s=>s.classList.remove('earned'));
+        if(lm==='battle') GAME.BATTLE.start(lt,ld);
+        else if(lm==='dojo') GAME.DOJO.start(lt,ld);
+        else { renderHub(); showScreen('s-hub'); }
+        break;
+      }
+
+      case 'toggle-sound':
+        STORE.update(s=>{ s.soundOn=!s.soundOn; });
+        renderHub();
+        showScreen('s-hub');
+        break;
+
+      case 'reset-confirm':
+        if(confirm('Spielstand wirklich löschen? Alle Fortschritte gehen verloren!')){
+          localStorage.removeItem('kpopMathSave');
+          location.reload();
+        }
+        break;
+    }
+  });
+
+  // ── Enter key on name input ──
+  document.getElementById('player-name-input')?.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){ document.querySelector('[data-action="start-game"]')?.click(); }
+  });
+
+  // ── Clear all timers ──
+  function clearTimers(){
+    clearInterval(GAME.BATTLE.timer);
+    clearInterval(GAME.WEEKLY.timer);
+  }
+
+  // ── INIT ──
+  STORE.load();
+  initSparkles();
+
+  // If returning player, go straight to hub
+  const d=STORE.get();
+  if(d.playerName && d.playerName!=='Jägerin' && d.totalCorrect>0){
+    renderHub();
+    showScreen('s-hub');
+  }
+
+})();
+</script>
+</body>
+</html>
